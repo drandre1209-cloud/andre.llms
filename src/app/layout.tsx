@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     locale: "en",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Andre.llms | Intelligent Digital Solutions & Business Systems",
     description:
       "Practical website improvements, workflow automation and connected digital systems for businesses.",
