@@ -12,9 +12,46 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Andre.llms — Intelligent Digital Systems",
-  description: "An independent studio building intelligent digital experiences, software and AI-powered business systems.",
+const siteUrl = "https://andre-llms.vercel.app";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Andre.llms | Intelligent Digital Solutions & Business Systems",
+    template: "%s | Andre.llms",
+  },
+  description:
+    "Andre LLMS helps businesses improve digital experiences, connect software systems and automate repeatable work through practical digital solutions.",
+  applicationName: "Andre.llms",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Andre.llms",
+    title: "Andre.llms | Intelligent Digital Solutions & Business Systems",
+    description:
+      "Practical website improvements, workflow automation and connected digital systems for businesses.",
+    locale: "en",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Andre.llms | Intelligent Digital Solutions & Business Systems",
+    description:
+      "Practical website improvements, workflow automation and connected digital systems for businesses.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
