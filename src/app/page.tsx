@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -31,8 +32,8 @@ export default function Home() {
           <h1 id="hero-title">Intelligence,<br />given <em>form.</em></h1>
           <p className="entrance-description">Andre LLMS helps businesses improve websites, connect software and automate repeatable work through practical digital solutions.</p>
           <div className="hero-actions">
-            <a href="/services" className="primary-link">EXPLORE SERVICES <span aria-hidden="true">↗</span></a>
-            <a href="/work" className="discover-link"><span className="discover-icon" aria-hidden="true">↓</span> VIEW SELECTED WORK</a>
+            <Link href="/services" className="primary-link">EXPLORE SERVICES <span aria-hidden="true">↗</span></Link>
+            <Link href="/work" className="discover-link"><span className="discover-icon" aria-hidden="true">↓</span> VIEW SELECTED WORK</Link>
           </div>
         </div>
         <div className="entrance-bottom"><span>DESIGN × TECHNOLOGY × INTELLIGENCE</span><span>01 — 07</span></div>
@@ -45,7 +46,7 @@ export default function Home() {
           <div className="intro-copy">
             <p>Independent by design. Practical by intention.</p>
             <p>We start with a real business need, define a manageable scope and build with care—making the result understandable to the people who will use it.</p>
-            <a className="text-link" href="/about">MORE ABOUT THE STUDIO ↗</a>
+            <a className="text-link" href="/about">MORE ABOUT THE STUDIO ↗</Link>
           </div>
         </div>
       </section>
@@ -62,7 +63,7 @@ export default function Home() {
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <span className="destination-link">{item.label} ↗</span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -84,7 +85,7 @@ export default function Home() {
         <p className="eyebrow">PROJECT ENQUIRIES / 03</p>
         <h2>Make the next<br /><em>step useful.</em></h2>
         <p>Explore the studio, review the work and learn how a project is approached.</p>
-        <a className="primary-link" href="/contact">PROJECT ENQUIRIES <span aria-hidden="true">↗</span></a>
+        <a className="primary-link" href="/contact">PROJECT ENQUIRIES <span aria-hidden="true">↗</span></Link>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema) }} />
