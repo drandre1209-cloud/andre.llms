@@ -1,216 +1,94 @@
-const projects = [
-  {
-    number: "01",
-    type: "DIGITAL EXPERIENCE",
-    name: "Automotive Atelier",
-    description:
-      "A refined digital showroom concept for premium automotive detailing businesses.",
-    category: "Web / Experience",
-  },
-  {
-    number: "02",
-    type: "INTELLIGENT SYSTEMS",
-    name: "Enquiry Intelligence",
-    description:
-      "An AI-assisted enquiry management concept designed to organise leads and follow-ups.",
-    category: "AI / Automation",
-  },
-  {
-    number: "03",
-    type: "BUSINESS INFRASTRUCTURE",
-    name: "Booking Architecture",
-    description:
-      "A connected booking and customer management experience for service businesses.",
-    category: "Software / Systems",
-  },
-];
+import type { Metadata } from "next";
+import Link from "next/link";
 
-const disciplines = [
-  {
-    number: "I",
-    name: "Digital experiences",
-    detail: "Websites, interfaces and digital identities engineered with intention.",
-  },
-  {
-    number: "II",
-    name: "Intelligent systems",
-    detail: "AI-assisted workflows, automation and connected business operations.",
-  },
-  {
-    number: "III",
-    name: "Software architecture",
-    detail: "Purpose-built applications and systems designed around real problems.",
-  },
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  title: "Intelligent Digital Solutions & Business Systems",
+  description: "Andre LLMS helps businesses improve digital experiences, connect software systems and automate repeatable work through practical digital solutions.",
+};
+
+const destinations = [
+  { number: "01", title: "Services", description: "Clearly scoped website improvements, workflow automation and delivery support.", href: "/services", label: "EXPLORE SERVICES" },
+  { number: "02", title: "Products", description: "Digital resources and products, with the official catalogue hosted on Whop.", href: "/products", label: "VIEW PRODUCTS" },
+  { number: "03", title: "Selected work", description: "Concept studies exploring digital experiences and connected systems.", href: "/work", label: "EXPLORE WORK" },
+  { number: "04", title: "References", description: "A practical directory of official platform and technology documentation.", href: "/references", label: "OPEN REFERENCES" },
 ];
 
 export default function Home() {
+  const studioSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Andre.llms",
+    url: "https://andre-llms.vercel.app",
+    description: "Andre LLMS helps businesses improve digital experiences, connect software systems and automate repeatable work through practical digital solutions.",
+  };
+
   return (
-    <main>
-      <header className="site-header">
-        <a href="#entrance" className="wordmark">
-          Andre<span>.llms</span>
-        </a>
-        <span className="header-note">INDEPENDENT DIGITAL STUDIO</span>
-        <a href="#contact" className="header-link">
-          COMMISSIONS <span>↗</span>
-        </a>
-      </header>
-
-      <section className="entrance" id="entrance">
-        <div className="entrance-meta">
-          <span>EST. 2026</span>
-          <span>INDEPENDENT BY DESIGN</span>
-        </div>
-
+    <main id="main-content">
+      <section className="entrance" id="top" aria-labelledby="hero-title">
+        <div className="entrance-meta"><span>EST. 2026</span><span>INDEPENDENT BY DESIGN</span></div>
         <div className="entrance-content">
-          <p className="eyebrow">A STUDIO FOR WHAT COMES NEXT</p>
-          <h1>
-            Intelligence,
-            <br />
-            given <em>form.</em>
-          </h1>
-          <p className="entrance-description">
-            We design digital experiences and engineer intelligent systems
-            for businesses moving forward.
-          </p>
-          <a href="#exhibition" className="discover-link">
-            <span className="discover-icon">↓</span>
-            DISCOVER THE STUDIO
-          </a>
+          <p className="eyebrow">INTELLIGENT DIGITAL SOLUTIONS & BUSINESS SYSTEMS</p>
+          <h1 id="hero-title">Intelligence,<br />given <em>form.</em></h1>
+          <p className="entrance-description">Andre LLMS helps businesses improve websites, connect software and automate repeatable work through practical digital solutions.</p>
+          <div className="hero-actions">
+            <Link href="/services" className="primary-link">EXPLORE SERVICES <span aria-hidden="true">↗</span></Link>
+            <Link href="/work" className="discover-link"><span className="discover-icon" aria-hidden="true">↓</span> VIEW SELECTED WORK</Link>
+          </div>
         </div>
-
-        <div className="entrance-bottom">
-          <span>DESIGN × TECHNOLOGY × INTELLIGENCE</span>
-          <span>01 — 05</span>
-        </div>
+        <div className="entrance-bottom"><span>DESIGN × TECHNOLOGY × INTELLIGENCE</span><span>01 — 07</span></div>
       </section>
 
-      <section className="introduction section-pad">
+      <section className="home-intro section-pad">
         <p className="eyebrow">THE STUDIO / 00</p>
         <div className="intro-grid">
-          <h2>
-            Not simply digital.
-            <br />
-            <em>Deliberately engineered.</em>
-          </h2>
+          <h2>Not simply digital.<br /><em>Deliberately engineered.</em></h2>
           <div className="intro-copy">
-            <p>
-              Andre.llms is an independent digital studio exploring the
-              intersection of design, software and artificial intelligence.
-            </p>
-            <p>
-              We turn complex ideas into clear experiences and practical
-              systems — built with precision, curiosity and purpose.
-            </p>
+            <p>Independent by design. Practical by intention.</p>
+            <p>We start with a real business need, define a manageable scope and build with care—making the result understandable to the people who will use it.</p>
+            <Link className="text-link" href="/about">MORE ABOUT THE STUDIO ↗</Link>
           </div>
         </div>
       </section>
 
-      <section className="exhibition section-pad" id="exhibition">
+      <section className="home-destinations section-pad">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">THE EXHIBITION / 01</p>
-            <h2>Selected <em>studies.</em></h2>
-          </div>
-          <span className="section-index">THREE CONCEPTUAL WORKS</span>
+          <div><p className="eyebrow">EXPLORE ANDRE.LLMS / 01</p><h2>One studio.<br /><em>Several ways in.</em></h2></div>
+          <span className="section-index">THE SITE DIRECTORY</span>
         </div>
-
-        <div className="project-list">
-          {projects.map((project) => (
-            <article className="project" key={project.number}>
-              <div className="project-art">
-                <span className="art-index">{project.number}</span>
-                <span className="art-symbol">
-                  {project.number === "01"
-                    ? "A"
-                    : project.number === "02"
-                      ? "∿"
-                      : "⌘"}
-                </span>
-                <span className="art-caption">ANDRE.LLMS / STUDY</span>
-              </div>
-              <div className="project-info">
-                <p className="eyebrow">{project.type}</p>
-                <h3>{project.name}</h3>
-                <p className="project-description">{project.description}</p>
-                <div className="project-footer">
-                  <span>{project.category}</span>
-                  <span>CONCEPT PROJECT ↗</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="concept-note">
-          These are original conceptual studies, created to demonstrate
-          our design and engineering direction.
-        </p>
-      </section>
-
-      <section className="disciplines section-pad" id="disciplines">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">THE DISCIPLINES / 02</p>
-            <h2>Three ways to <em>create.</em></h2>
-          </div>
-        </div>
-
-        <div className="discipline-list">
-          {disciplines.map((item) => (
-            <article className="discipline" key={item.number}>
-              <span className="discipline-number">{item.number}</span>
-              <h3>{item.name}</h3>
-              <p>{item.detail}</p>
-              <span className="discipline-arrow">↗</span>
-            </article>
+        <div className="destination-grid">
+          {destinations.map((item) => (
+            <Link className="destination-card" href={item.href} key={item.number}>
+              <span className="eyebrow">{item.number} / DISCOVER</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <span className="destination-link">{item.label} ↗</span>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className="atelier section-pad" id="atelier">
-        <p className="eyebrow">THE ATELIER / 03</p>
-        <div className="atelier-content">
-          <h2>
-            Thoughtful by nature.
-            <br />
-            <em>Technical by instinct.</em>
-          </h2>
-          <p>
-            Good technology should feel intuitive. Good design should have
-            a reason to exist. Our process brings both together: understand
-            the problem, shape the experience, engineer the solution, and
-            refine every detail.
-          </p>
+      <section className="home-method section-pad">
+        <div className="section-heading">
+          <div><p className="eyebrow">THE METHOD / 02</p><h2>From question<br />to <em>working result.</em></h2></div>
+          <p className="process-intro">A straightforward engagement with clear expectations at each stage.</p>
         </div>
-        <div className="atelier-stamp">A.L / 26</div>
+        <div className="process-list">
+          <article className="process-step"><span className="process-number">01</span><h3>Understand</h3><p>Clarify the problem, intended users, existing tools and desired outcome.</p></article>
+          <article className="process-step"><span className="process-number">02</span><h3>Define</h3><p>Agree deliverables, inputs, timeline, exclusions and acceptance criteria.</p></article>
+          <article className="process-step"><span className="process-number">03</span><h3>Build & review</h3><p>Develop in stages, with review points and deliberate decisions.</p></article>
+          <article className="process-step"><span className="process-number">04</span><h3>Handover</h3><p>Provide the agreed work, walkthrough and clear support boundary.</p></article>
+        </div>
       </section>
 
-      <section className="contact section-pad" id="contact">
-        <p className="eyebrow">PRIVATE COMMISSIONS / 04</p>
-        <h2>
-          Have something
-          <br />
-          <em>in mind?</em>
-        </h2>
-        <p className="contact-copy">
-          Every meaningful project begins with a conversation.
-          Tell us what you are imagining.
-        </p>
-        <a href="mailto:" className="contact-link">
-          DISCUSS A PROJECT <span>↗</span>
-        </a>
-        <span className="contact-note">
-          ENQUIRY CHANNEL TO BE CONFIGURED
-        </span>
+      <section className="home-contact section-pad">
+        <p className="eyebrow">PROJECT ENQUIRIES / 03</p>
+        <h2>Make the next<br /><em>step useful.</em></h2>
+        <p>Explore the studio, review the work and learn how a project is approached.</p>
+        <Link className="primary-link" href="/contact">PROJECT ENQUIRIES <span aria-hidden="true">↗</span></Link>
       </section>
 
-      <footer className="site-footer">
-        <a href="#entrance" className="wordmark">
-          Andre<span>.llms</span>
-        </a>
-        <span>INDEPENDENT DIGITAL STUDIO · 2026</span>
-        <a href="#entrance">BACK TO ENTRANCE ↑</a>
-      </footer>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema) }} />
     </main>
   );
 }
