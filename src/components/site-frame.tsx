@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 const navigation = [
   { href: "/", label: "HOME" },
@@ -13,30 +14,30 @@ const navigation = [
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">Skip to content</Link>
       <header className="site-header">
-        <a href="/" className="wordmark" aria-label="Andre.llms home">
+        <Link href="/" className="wordmark" aria-label="Andre.llms home">
           Andre<span>.llms</span>
-        </a>
+        </Link>
         <span className="header-note">INDEPENDENT DIGITAL STUDIO</span>
         <nav className="header-nav" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a href={item.href} key={item.href}>{item.label}</a>
+            <Link href={item.href} key={item.href}>{item.label}</Link>
           ))}
         </nav>
       </header>
       {children}
       <footer className="site-footer">
-        <a href="/" className="wordmark">Andre<span>.llms</span></a>
+        <Link href="/" className="wordmark">Andre<span>.llms</span></Link>
         <span>INDEPENDENT DIGITAL STUDIO · 2026</span>
         <nav aria-label="Footer navigation">
-          <a href="/services">SERVICES</a>
-          <a href="/products">PRODUCTS</a>
-          <a href="/work">WORK</a>
-          <a href="/references">REFERENCES</a>
-          <a href="/contact">ENQUIRIES</a>
+          <Link href="/services">SERVICES</Link>
+          <Link href="/products">PRODUCTS</Link>
+          <Link href="/work">WORK</Link>
+          <Link href="/references">REFERENCES</Link>
+          <Link href="/contact">ENQUIRIES</Link>
         </nav>
-        <a href="/#top">BACK TO TOP ↑</a>
+        <Link href="/#top">BACK TO TOP ↑</Link>
       </footer>
     </>
   );
