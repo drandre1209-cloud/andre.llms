@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work" },
   title: "Selected Work",
   description: "Concept studies exploring digital experiences, intelligent systems and business infrastructure.",
 };
