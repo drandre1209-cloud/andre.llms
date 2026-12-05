@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function ServicesPage() {
         <p className="eyebrow">BEFORE ANY WORK BEGINS</p>
         <h2>Clarity before commitment.</h2>
         <p>Scope, timing, client inputs, exclusions, acceptance criteria and support boundaries are agreed in writing. No guaranteed revenue or performance claims are made.</p>
-        <a className="primary-link" href="/contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></a>
+        <Link className="primary-link" href="/contact">DISCUSS A PROJECT <span aria-hidden="true">↗</span></Link>
       </section>
     </main>
   );
