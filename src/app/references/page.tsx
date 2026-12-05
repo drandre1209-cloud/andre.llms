@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/references" },
   title: "References",
   description: "A practical reference library for the platforms, technologies and documentation relevant to Andre LLMS projects.",
 };
