@@ -14,7 +14,7 @@ const navigation = [
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</Link>
+      <Link className="skip-link" href="#main-content">Skip to content</Link>
       <header className="site-header">
         <Link href="/" className="wordmark" aria-label="Andre.llms home">
           Andre<span>.llms</span>
