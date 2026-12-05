@@ -3,6 +3,7 @@ import { PageIntro } from "@/components/page-intro";
 import { WHOP_STORE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products" },
   title: "Products",
   description: "Explore digital products and resources from Andre LLMS.",
 };
