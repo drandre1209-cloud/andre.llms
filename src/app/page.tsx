@@ -46,7 +46,7 @@ export default function Home() {
           <div className="intro-copy">
             <p>Independent by design. Practical by intention.</p>
             <p>We start with a real business need, define a manageable scope and build with care—making the result understandable to the people who will use it.</p>
-            <a className="text-link" href="/about">MORE ABOUT THE STUDIO ↗</Link>
+            <Link className="text-link" href="/about">MORE ABOUT THE STUDIO ↗</Link>
           </div>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function Home() {
         </div>
         <div className="destination-grid">
           {destinations.map((item) => (
-            <a className="destination-card" href={item.href} key={item.number}>
+            <Link className="destination-card" href={item.href} key={item.number}>
               <span className="eyebrow">{item.number} / DISCOVER</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
@@ -85,7 +85,7 @@ export default function Home() {
         <p className="eyebrow">PROJECT ENQUIRIES / 03</p>
         <h2>Make the next<br /><em>step useful.</em></h2>
         <p>Explore the studio, review the work and learn how a project is approached.</p>
-        <a className="primary-link" href="/contact">PROJECT ENQUIRIES <span aria-hidden="true">↗</span></Link>
+        <Link className="primary-link" href="/contact">PROJECT ENQUIRIES <span aria-hidden="true">↗</span></Link>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema) }} />
