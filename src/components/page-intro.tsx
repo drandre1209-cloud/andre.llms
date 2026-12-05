@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export function PageIntro({
   eyebrow,
   title,
@@ -5,7 +7,7 @@ export function PageIntro({
   index,
 }: {
   eyebrow: string;
-  title: React.ReactNode;
+  title: ReactNode;
   description: string;
   index: string;
 }) {
