@@ -33,9 +33,10 @@ export function SiteFrame({ children }: { children: ReactNode }) {
           <a href="/services">SERVICES</a>
           <a href="/products">PRODUCTS</a>
           <a href="/work">WORK</a>
+          <a href="/references">REFERENCES</a>
           <a href="/contact">ENQUIRIES</a>
         </nav>
-        <a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>BACK TO TOP ↑</a>
+        <a href="/#top">BACK TO TOP ↑</a>
       </footer>
     </>
   );
