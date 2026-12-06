@@ -1425,3 +1425,222 @@ h2 {
     order: 4;
   }
 }
+
+
+/* Andre LLMS motion system — progressive enhancement, no runtime dependency */
+@media (prefers-reduced-motion: no-preference) {
+  .entrance {
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .entrance::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 12% 4% 10% 38%;
+    pointer-events: none;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 48% 48%, rgb(180 162 124 / 16%), transparent 57%),
+      radial-gradient(ellipse at 54% 52%, rgb(231 231 226 / 70%), transparent 72%);
+    filter: blur(12px);
+    transform-origin: 50% 50%;
+    animation: studio-atmosphere 18s ease-in-out infinite alternate;
+  }
+
+  .entrance > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .entrance-meta,
+  .entrance-bottom {
+    animation: editorial-rise 700ms cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .entrance-content {
+    animation: editorial-rise 950ms 100ms cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .entrance h1 {
+    text-wrap: balance;
+  }
+
+  .entrance h1 em {
+    display: inline-block;
+    animation: title-settle 1100ms 180ms cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .hero-actions {
+    animation: editorial-rise 800ms 380ms cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .page-intro-top,
+  .page-intro h1,
+  .page-lede {
+    animation: editorial-rise 850ms cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .page-intro h1 {
+    animation-delay: 100ms;
+  }
+
+  .page-lede {
+    animation-delay: 220ms;
+  }
+
+  .header-nav a {
+    position: relative;
+  }
+
+  .header-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 240ms ease;
+  }
+
+  .header-nav a:hover::after,
+  .header-nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .detail-card,
+  .study-card,
+  .reference-row,
+  .principle-grid article {
+    transition:
+      transform 360ms cubic-bezier(.2,.7,.2,1),
+      border-color 260ms ease,
+      background-color 260ms ease;
+  }
+
+  .detail-card:hover,
+  .principle-grid article:hover {
+    transform: translateY(-4px);
+    border-color: #b4a27c;
+  }
+
+  .study-art strong {
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .study-card:hover .study-art strong {
+    transform: translateY(-5px) scale(1.035);
+  }
+
+  .reference-row > a,
+  .text-link {
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .reference-row > a:hover {
+    transform: translateX(3px);
+  }
+
+  .primary-link:focus-visible,
+  .discover-link:focus-visible {
+    outline: 2px solid #a28f68;
+    outline-offset: 5px;
+  }
+}
+
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes title-settle {
+  from {
+    opacity: 0;
+    transform: translateY(24px) skewY(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+  }
+}
+
+@keyframes studio-atmosphere {
+  from {
+    opacity: .55;
+    transform: translate3d(-1.5%, -1%, 0) scale(.96) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(1.5%, 1%, 0) scale(1.04) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
+  @supports (animation-timeline: view()) {
+    .detail-card,
+    .study-card,
+    .reference-row,
+    .principle-grid article {
+      animation: editorial-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+@keyframes editorial-scroll-reveal {
+  from {
+    opacity: .45;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .entrance::before {
+    inset: 18% -30% 12% 18%;
+    opacity: .7;
+  }
+
+  .detail-card:hover,
+  .principle-grid article:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance::before {
+    animation: none !important;
+  }
+
+  .entrance-meta,
+  .entrance-bottom,
+  .entrance-content,
+  .entrance h1 em,
+  .hero-actions,
+  .page-intro-top,
+  .page-intro h1,
+  .page-lede {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .header-nav a::after {
+    transition: none !important;
+  }
+}
