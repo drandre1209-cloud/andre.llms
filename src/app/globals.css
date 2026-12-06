@@ -1644,3 +1644,11 @@ h2 {
     transition: none !important;
   }
 }
+
+
+/* Keep the ambient hero layer anchored to the hero section. */
+@media (prefers-reduced-motion: no-preference) {
+  .entrance {
+    position: relative;
+  }
+}
