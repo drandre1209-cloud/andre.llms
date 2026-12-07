@@ -3,8 +3,8 @@ import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
-  title: "About",
-  description: "Learn about the approach and principles behind Andre LLMS, an independent digital studio.",
+  title: "About the Andre LLMS Studio",
+  description: "Learn about Andre LLMS, an independent digital studio focused on thoughtful website improvements, practical software connections and workflow automation.",
 };
 
 export default function AboutPage() {
