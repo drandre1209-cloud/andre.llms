@@ -4,8 +4,8 @@ import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
-  title: "Services",
-  description: "Clearly scoped website improvement, workflow automation and digital delivery support from Andre LLMS.",
+  title: "Website & Workflow Automation Services",
+  description: "Explore clearly scoped website and landing-page improvements, workflow automation pilots and digital delivery support for businesses and agencies.",
 };
 
 const services = [
