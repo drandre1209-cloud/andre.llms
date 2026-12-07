@@ -19,7 +19,7 @@ export function CrtHero() {
   // initial state hid all useful content until client hydration completed.
   const [stage, setStage] = useState<HeroStage>("hero");
   const [bootText, setBootText] = useState("");
-  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transitionTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
 
   const clearTransition = useCallback(() => {
     if (transitionTimerRef.current) {
