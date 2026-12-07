@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { SOCIAL_LINKS, WHOP_STORE_URL } from "@/lib/site";
 
 const navigation = [
   { href: "/", label: "HOME" },
@@ -36,6 +37,12 @@ export function SiteFrame({ children }: { children: ReactNode }) {
           <Link href="/work">WORK</Link>
           <Link href="/references">REFERENCES</Link>
           <Link href="/contact">ENQUIRIES</Link>
+        </nav>
+        <nav className="footer-socials" aria-label="Social profiles and store">
+          {SOCIAL_LINKS.map((item) => (
+            <a href={item.href} key={item.label} target="_blank" rel="noopener noreferrer">{item.label.toUpperCase()}</a>
+          ))}
+          <a href={WHOP_STORE_URL} target="_blank" rel="noopener noreferrer">WHOP STORE</a>
         </nav>
         <Link href="/#top">BACK TO TOP ↑</Link>
       </footer>

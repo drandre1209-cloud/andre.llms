@@ -1815,3 +1815,65 @@ h2 {
     transform: none;
   }
 }
+
+
+/* Official social and storefront links */
+.site-footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.site-footer .footer-socials a {
+  color: var(--muted);
+}
+
+.contact-socials {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity .2s ease, padding .2s ease;
+}
+
+.contact-social-link:hover,
+.contact-social-link:focus-visible {
+  opacity: .7;
+  padding-left: 5px;
+}
+
+.contact-social-link > span:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.contact-social-link strong {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.contact-social-link small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.contact-social-link > span:last-child {
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .site-footer .footer-socials {
+    gap: 12px 18px;
+  }
+}
