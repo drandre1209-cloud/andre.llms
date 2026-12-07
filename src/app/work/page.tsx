@@ -3,8 +3,8 @@ import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/work" },
-  title: "Selected Work",
-  description: "Concept studies exploring digital experiences, intelligent systems and business infrastructure.",
+  title: "Digital Experience & Automation Concept Studies",
+  description: "Explore Andre LLMS concept studies covering website experiences, AI-assisted enquiry workflows and connected booking systems. Concepts are clearly distinguished from client projects.",
 };
 
 const studies = [
