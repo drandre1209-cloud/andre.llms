@@ -18,7 +18,6 @@ export function CrtHero() {
   // Render the real hero immediately on the server. The previous "loading"
   // initial state hid all useful content until client hydration completed.
   const [stage, setStage] = useState<HeroStage>("hero");
-  const [bootText, setBootText] = useState("");
   const transitionTimerRef = useRef<number | null>(null);
 
   const clearTransition = useCallback(() => {
@@ -58,23 +57,6 @@ export function CrtHero() {
       transitionTimerRef.current = null;
     }, reducedMotion ? 0 : DIVE_DURATION);
   }, [stage]);
-
-  useEffect(() => {
-    const fullText = bootLines.join("\n");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setBootText(fullText);
-      return;
-    }
-
-    let cursor = 0;
-    const interval = window.setInterval(() => {
-      cursor += 1;
-      setBootText(fullText.slice(0, cursor));
-      if (cursor >= fullText.length) window.clearInterval(interval);
-    }, 28);
-
-    return () => window.clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -131,7 +113,7 @@ export function CrtHero() {
             </div>
           </div>
           <div className="crt-monitor" aria-label="Andre LLMS CRT boot sequence">
-            <div className="crt-monitor-frame"><div className="crt-screen"><pre>{bootText}<span className="crt-cursor" aria-hidden="true">▮</span></pre></div></div>
+            <div className="crt-monitor-frame"><div className="crt-screen"><pre>{bootLines.join("\n")}<span className="crt-cursor" aria-hidden="true">▮</span></pre></div></div>
             <span className="crt-monitor-label">ANDRE LLMS / INTELLIGENCE UNIT 01</span>
           </div>
         </div>
