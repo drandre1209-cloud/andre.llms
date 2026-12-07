@@ -4,8 +4,8 @@ import { SOCIAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact",
-  description: "Contact Andre LLMS through its official social and professional channels.",
+  title: "Contact Andre LLMS",
+  description: "Find the official Andre LLMS contact channels and WhatsApp route for project enquiries.",
 };
 
 export default function ContactPage() {
