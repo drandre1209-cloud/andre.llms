@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
+import { SOCIAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -29,6 +30,14 @@ export default function ContactPage() {
             <li>What a successful outcome would look like</li>
           </ul>
           <p>Any project scope, commercial terms and external commitments are reviewed and agreed before work begins.</p>
+          <div className="contact-socials">
+            <p className="eyebrow">FIND ANDRE LLMS ONLINE</p>
+            <div className="contact-social-links">
+              {SOCIAL_LINKS.map((social) => (
+                <a href={social.href} key={social.label} target="_blank" rel="noreferrer">{social.label} <span aria-hidden="true">↗</span></a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </main>

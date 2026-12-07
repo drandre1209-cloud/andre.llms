@@ -1935,3 +1935,49 @@ h2 {
   .crt-scanlines { display: none; }
   .crt-cursor { animation: none; }
 }
+
+/* Social access */
+.site-footer .social-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.site-footer .social-nav a,
+.contact-social-links a {
+  transition: opacity .2s ease, color .2s ease;
+}
+
+.site-footer .social-nav a:hover,
+.contact-social-links a:hover {
+  opacity: .58;
+}
+
+.contact-socials {
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-socials .eyebrow {
+  margin-bottom: 14px;
+}
+
+.contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+  .site-footer .social-nav {
+    order: 4;
+    width: 100%;
+  }
+}
