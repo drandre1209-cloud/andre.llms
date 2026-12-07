@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   },
   description: "Andre LLMS helps businesses improve digital experiences, connect software systems and automate repeatable work through practical digital solutions.",
   applicationName: "Andre.llms",
+  verification: {
+    google: "KvVhq5XqLUyWi36D1zrhnbWONoubOYakCmfOD6WiY1I",
+  },
   openGraph: {
     type: "website",
     siteName: "Andre.llms",
