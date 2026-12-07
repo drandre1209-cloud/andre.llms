@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CinematicHero } from "@/components/cinematic-hero";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -26,7 +25,19 @@ export default function Home() {
 
   return (
     <main id="main-content">
-      <CinematicHero />
+      <section className="entrance" id="top" aria-labelledby="hero-title">
+        <div className="entrance-meta"><span>EST. 2026</span><span>INDEPENDENT BY DESIGN</span></div>
+        <div className="entrance-content">
+          <p className="eyebrow">INTELLIGENT DIGITAL SOLUTIONS & BUSINESS SYSTEMS</p>
+          <h1 id="hero-title">Intelligence,<br />given <em>form.</em></h1>
+          <p className="entrance-description">Andre LLMS helps businesses improve websites, connect software and automate repeatable work through practical digital solutions.</p>
+          <div className="hero-actions">
+            <Link href="/services" className="primary-link">EXPLORE SERVICES <span aria-hidden="true">↗</span></Link>
+            <Link href="/work" className="discover-link"><span className="discover-icon" aria-hidden="true">↓</span> VIEW SELECTED WORK</Link>
+          </div>
+        </div>
+        <div className="entrance-bottom"><span>DESIGN × TECHNOLOGY × INTELLIGENCE</span><span>01 — 07</span></div>
+      </section>
 
       <section className="home-intro section-pad">
         <p className="eyebrow">THE STUDIO / 00</p>
