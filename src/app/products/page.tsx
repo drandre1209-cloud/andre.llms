@@ -4,8 +4,8 @@ import { WHOP_STORE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products" },
-  title: "Products",
-  description: "Explore digital products and resources from Andre LLMS.",
+  title: "Digital Products & Resources",
+  description: "Explore the official Andre LLMS digital storefront and discover the resources and products currently listed.",
 };
 
 export default function ProductsPage() {
@@ -17,11 +17,11 @@ export default function ProductsPage() {
         <div className="product-copy">
           <p className="eyebrow">OFFICIAL STORE</p>
           <h2>Products, in one place.</h2>
-          <p>The product catalogue is being prepared. When a product is published, this page will point visitors to its official listing, with clear information about what is included and who it is for.</p>
+          <p>The official Andre LLMS storefront is hosted on Whop. Visit it to view the current catalogue and the details published for each listing.</p>
           {WHOP_STORE_URL ? (
             <a className="primary-link" href={WHOP_STORE_URL} target="_blank" rel="noreferrer">VISIT THE WHOP STORE <span aria-hidden="true">↗</span></a>
           ) : (
-            <p className="notice" role="status">The Whop storefront link is awaiting the exact public store URL. No unrelated or generic checkout link is shown.</p>
+            <p className="notice" role="status">The official storefront link is not currently configured.</p>
           )}
         </div>
       </section>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CrtHero } from "@/components/crt-hero";
+import { SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "Intelligent Digital Solutions & Business Systems",
-  description: "Andre LLMS helps businesses improve digital experiences, connect software systems and automate repeatable work through practical digital solutions.",
+  title: "Website Improvements & Workflow Automation",
+  description: "An independent digital studio helping businesses improve websites, automate repeatable workflows and connect everyday software through practical, clearly scoped projects.",
 };
 
 const destinations = [
@@ -16,12 +17,31 @@ const destinations = [
 ];
 
 export default function Home() {
+  const officialProfiles = SOCIAL_LINKS
+    .filter((social) => social.label !== "WHATSAPP")
+    .map((social) => social.href);
+
   const studioSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Andre.llms",
-    url: "https://andre-llms.vercel.app",
-    description: "Andre LLMS helps businesses improve digital experiences, connect software systems and automate repeatable work through practical digital solutions.",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Andre LLMS",
+        alternateName: "Andre.llms",
+        url: SITE_URL,
+        description: "An independent digital studio helping businesses improve websites, automate repeatable workflows and connect everyday software through practical, clearly scoped projects.",
+        sameAs: officialProfiles,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Andre LLMS",
+        url: SITE_URL,
+        inLanguage: "en",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
   };
 
   return (
