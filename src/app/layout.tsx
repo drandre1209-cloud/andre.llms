@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   },
   description: "Andre LLMS is an independent digital studio helping businesses improve websites, automate repeatable workflows and connect everyday software through clearly scoped digital projects.",
   applicationName: "Andre LLMS",
+  icons: {
+    icon: [
+      { url: "/brand/favicon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+      { url: "/brand/favicon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+    ],
+    shortcut: ["/brand/favicon-dark.png"],
+    apple: "/brand/apple-touch-icon.png",
+  },
   verification: {
     google: "KvVhq5XqLUyWi36D1zrhnbWONoubOYakCmfOD6WiY1I",
   },

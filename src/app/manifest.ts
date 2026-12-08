@@ -13,14 +13,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#050505",
     icons: [
       {
-        src: "/icon.png",
-        sizes: "256x256",
+        src: "/brand/favicon-dark.png",
+        sizes: "64x64",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/apple-icon.png",
-        sizes: "180x180",
+        src: "/brand/favicon-light.png",
+        sizes: "64x64",
         type: "image/png",
         purpose: "any",
       },
